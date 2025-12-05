@@ -1,0 +1,442 @@
+
+You are an expert software engineer.
+ Build a complete Web App Digital Farming Assistant application using React, Supabase, and Node.js (optional backend).
+ Follow the exact feature list and UI structure below. Create clean, scalable code, with reusable components and simple UX.
+TECHNOLOGY REQUIREMENTS
+Frontend: React Native (Expo preferred)
+
+
+Backend: Node.js + Express only if needed for business logic
+
+
+Database / Auth / Storage: Supabase
+
+
+API: OpenWeather API
+
+
+Offline Support: Local storage (AsyncStorage) + sync when online
+
+
+Design: Simple, readable, mobile-first farming UI
+
+
+
+SCREENS TO BUILD (Exact Requirements)
+1. AUTHENTICATION & ONBOARDING
+1.1 Welcome Screen
+App logo
+
+
+Tagline: “Smart Farming, Simplified”
+
+
+Buttons:
+
+
+Login
+
+
+Create Account
+
+
+1.2 Create Account
+Fields:
+
+
+Name
+
+
+Phone or Email
+
+
+Password
+
+
+Register → Create user in Supabase Auth
+
+
+Save profile info in Supabase profiles table.
+
+
+1.3 Login
+Login using Supabase Auth (email/phone + password)
+
+
+“Forgot Password?”
+
+
+1.4 Optional First-Time Setup
+Select farm size (dropdown)
+
+
+Select primary crops (maize, beans, potatoes, etc.)
+
+
+Save preferences into profiles table.
+
+
+
+2. MAIN APP — DASHBOARD
+2.1 Dashboard Screen
+Shows:
+Today’s weather (OpenWeather)
+
+
+Today’s reminders
+ e.g., “Rain expected — avoid spraying”
+
+
+Quick links:
+
+
+Add Activity
+
+
+Crop Diary
+
+
+Reports
+
+
+Weather
+
+
+Mini summary:
+
+
+Crops currently growing
+
+
+Upcoming tasks
+
+
+
+3. CROP DIARY / FARM RECORDS
+3.1 Crop List
+List all crops (from Supabase crops table)
+
+
+Status badges: planted / growing / harvested
+
+
+Buttons:
+
+
+Add Crop
+
+
+View Details
+
+
+3.2 Add Crop
+Fields:
+Crop name
+
+
+Field/plot
+
+
+Planting date
+
+
+Expected harvest date
+
+
+Notes
+ Save to crops table.
+
+
+3.3 Crop Details Page
+Shows:
+Crop profile (dates, field, notes)
+
+
+Activity timeline (from activities table)
+
+
+Weather-based suggestions (from weather rules)
+ Buttons:
+
+
+Add Activity
+
+
+Edit Crop
+
+
+Close/Harvest Crop
+
+
+3.4 Add Activity
+Activities:
+Planting
+
+
+Irrigation
+
+
+Fertilization
+
+
+Spraying
+
+
+Weeding
+
+
+Harvesting
+
+
+Other
+ Fields:
+
+
+Activity type
+
+
+Date
+
+
+Cost (optional)
+
+
+Notes
+
+
+Upload photo (Supabase Storage)
+
+
+Save to activities table.
+
+4. WEATHER & REMINDERS
+4.1 Weather Page
+Current weather
+
+
+7-day forecast
+
+
+Alerts for rain, heat, storms
+
+
+From OpenWeather API
+
+
+4.2 Reminders Page
+Auto-generated reminders based on:
+
+
+Weather forecast
+
+
+Crop schedule
+
+
+Activity patterns
+ Example:
+
+
+“Rain tomorrow → Water today”
+
+
+User can:
+
+
+Mark reminder as Done
+
+
+Snooze
+
+
+Stored in reminders table.
+
+5. REPORTS & INSIGHTS
+5.1 Reports Dashboard
+Show summaries:
+Cost vs. expected yield
+
+
+Season summary
+
+
+Activity breakdown
+
+
+Crop comparison
+
+
+5.2 Detailed Report View
+Expand each report into tables or simple charts
+
+
+
+6. SETTINGS / EXTRAS
+6.1 Settings Page
+Edit profile
+
+
+Change password
+
+
+Update primary crops
+
+
+Notification toggle
+
+
+Sync status (online/offline)
+
+
+6.2 About Page (Optional)
+App purpose
+
+
+Credits
+
+
+
+DATABASE SCHEMA (Supabase)
+Generate the following tables:
+profiles
+id (uuid, primary key)
+name
+email_or_phone
+farm_size
+primary_crops (array)
+created_at
+
+crops
+id (uuid)
+user_id (fk)
+crop_name
+field
+planting_date
+expected_harvest_date
+notes
+status (planted/growing/harvested)
+created_at
+
+activities
+id (uuid)
+crop_id (fk)
+activity_type
+date
+cost
+notes
+photo_url
+created_at
+
+reminders
+id (uuid)
+user_id (fk)
+message
+due_date
+status (pending/done/snoozed)
+created_at
+
+
+FUNCTIONS TO IMPLEMENT
+Weather Functions
+Fetch current weather
+
+
+Fetch 7-day forecast
+
+
+Create rule-based suggestions/reminders
+
+
+Offline Handling
+Cache:
+
+
+crops
+
+
+activities
+
+
+weather
+
+
+reminders
+
+
+Sync to Supabase when online
+
+
+Reusable UI Components
+Buttons
+
+
+Cards
+
+
+Lists
+
+
+Weather card
+
+
+Reminder card
+
+
+Crop card
+
+
+
+UI/UX GUIDELINES
+Clean, green-themed farming layout
+
+
+Simple icons (plant, watering can, sun, rain)
+
+
+Clear typography for farmers with low digital literacy
+
+
+Large buttons
+
+
+Minimal text
+
+
+
+Testing
+Test Supabase auth
+
+
+Test offline caching
+
+
+Test form validation
+
+
+Test weather API calls
+
+
+Test reminders auto-generation
+
+
+
+Final Deliverables
+Complete React Native application code
+
+
+Supabase schema + SQL
+
+
+API integration (OpenWeather)
+
+
+Offline-first functionality
+
+
+Simple UI for all pages
+
+
+Documentation (README + setup guide)
+
+
+
