@@ -15,7 +15,13 @@ import {
   LogOut,
   Info,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -110,7 +116,9 @@ export default function SettingsPage() {
     <div className="p-4 md:p-6 space-y-6 max-w-3xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground">Settings</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+          Settings
+        </h1>
         <p className="text-muted-foreground mt-1">
           Manage your account and preferences
         </p>
@@ -255,7 +263,9 @@ export default function SettingsPage() {
               <div>
                 <p className="font-medium">Dark Mode</p>
                 <p className="text-sm text-muted-foreground">
-                  {theme === "dark" ? "Dark theme enabled" : "Light theme enabled"}
+                  {theme === "dark"
+                    ? "Dark theme enabled"
+                    : "Light theme enabled"}
                 </p>
               </div>
             </div>
@@ -306,12 +316,12 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
             <Info className="w-5 h-5" />
-            About FarmAssist
+            About Kilimo Hub
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm text-muted-foreground">
-            FarmAssist is your digital companion for smart farming. Track crops, 
+            Kilimo Hub is your digital companion for smart farming. Track crops,
             monitor weather, and stay on top of your farming activities.
           </p>
           <div className="flex items-center justify-between text-sm">
@@ -324,7 +334,9 @@ export default function SettingsPage() {
       {/* Danger Zone */}
       <Card className="border-destructive/50">
         <CardHeader>
-          <CardTitle className="text-lg text-destructive">Danger Zone</CardTitle>
+          <CardTitle className="text-lg text-destructive">
+            Danger Zone
+          </CardTitle>
           <CardDescription>Irreversible actions</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -335,7 +347,11 @@ export default function SettingsPage() {
                 Sign out of your account
               </p>
             </div>
-            <Button variant="outline" onClick={handleLogout} data-testid="button-logout-settings">
+            <Button
+              variant="outline"
+              onClick={handleLogout}
+              data-testid="button-logout-settings"
+            >
               <LogOut className="w-4 h-4 mr-2" />
               Log Out
             </Button>
@@ -357,8 +373,9 @@ export default function SettingsPage() {
                 <AlertDialogHeader>
                   <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    This will permanently delete all your local data including crops, 
-                    activities, and reminders. This action cannot be undone.
+                    This will permanently delete all your local data including
+                    crops, activities, and reminders. This action cannot be
+                    undone.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

@@ -68,7 +68,7 @@ export default function LoginPage() {
               <Sprout className="w-7 h-7 text-primary" />
             </div>
             <CardTitle className="text-2xl">Welcome Back</CardTitle>
-            <CardDescription>Sign in to your FarmAssist account</CardDescription>
+            <CardDescription>Sign in to your Kilimo Hub account</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>

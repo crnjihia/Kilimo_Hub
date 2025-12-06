@@ -34,7 +34,7 @@ export default function RegisterPage() {
       if (result.success) {
         toast({
           title: "Account created!",
-          description: "Welcome to FarmAssist. Let's set up your farm profile.",
+          description: "Welcome to Kilimo Hub. Let's set up your farm profile.",
         });
         setLocation("/setup");
       } else {
@@ -70,7 +70,7 @@ export default function RegisterPage() {
               <Sprout className="w-7 h-7 text-primary" />
             </div>
             <CardTitle className="text-2xl">Create Account</CardTitle>
-            <CardDescription>Join FarmAssist and start managing your farm smarter</CardDescription>
+            <CardDescription>Join Kilimo Hub and start managing your farm smarter</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
