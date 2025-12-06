@@ -1,19 +1,27 @@
-// db.ts
+// server/db.ts
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import * as schema from "@shared/schema";
 
 const { Pool } = pg;
 
-if (!process.env.DATABASE_URL) {
-  throw new Error(
-    "DATABASE_URL must be set. Did you forget to provision a database?"
-  );
-}
+// Fallback to the pooler URL if DATABASE_URL isn't set
+const DATABASE_URL =
+  process.env.DATABASE_URL ||
+  "postgresql://postgres.vagngetsphwzjrrnmyqp:KilimoHub4900@aws-1-eu-west-1.pooler.supabase.com:5432/postgres";
 
 export const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }, // Supabase requires SSL
+  connectionString: DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
+  max: 20,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 2000,
 });
 
 export const db = drizzle(pool, { schema });
+
+pool.on("error", (err) => {
+  console.error("Unexpected error on idle client", err);
+});
